@@ -1,8 +1,19 @@
-const C = "sizhang-v2";
-const F = ["./","index.html","style.css","app.js","manifest.webmanifest","icon.svg"];
+const C = "sizhang-v3";
+const F = [
+  "./",
+  "index.html",
+  "style.css",
+  "app.js",
+  "manifest.webmanifest",
+  "icon.svg",
+  "apple-touch-icon.png",
+  "icon-192.png",
+  "icon-512.png",
+];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(C).then((c) => c.addAll(F)));
-  self.skipWaiting();
+  e.waitUntil(
+    caches.open(C).then((c) => c.addAll(F)).then(() => self.skipWaiting()),
+  );
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(
@@ -16,7 +27,9 @@ self.addEventListener("fetch", (e) => {
       const hit = await c.match(e.request, { ignoreSearch: true });
       const net = fetch(e.request)
         .then((r) => {
-          if (r && r.ok) c.put(e.request, r.clone());
+          if (r) {
+            if (r.ok) c.put(e.request, r.clone());
+          }
           return r;
         })
         .catch(() => hit);
