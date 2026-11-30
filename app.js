@@ -12,6 +12,7 @@ const fmtShort = (iso) => { const [y,m,d] = iso.split("-").map(Number); return `
 const hmNow = () => pad(new Date().getHours()) + ":" + pad(new Date().getMinutes());
 const mealLabel = (id) => (MEALS.find((m) => m[0] === id) || [, "加餐"])[1];
 const filled = (r) => !!(r.text || "").trim() || (r.images || []).length;
+const APP_VER = "v5";
 const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const fmtStamp = (iso) => {
   if (!iso) return "";
@@ -89,7 +90,7 @@ function toast(t) {
 
 async function boot() {
   try {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js?v=5").catch(() => {});
     const meta = await loadMeta();
     const date = todayStr();
     sessionDate = date;
@@ -306,7 +307,8 @@ function viewSettings() {
   <label class="row"><span>提醒时间</span><span class="time-wrap tight"><span class="time-face" id="remind-face">${esc(S.meta.remindAt || "21:50")}</span><input class="time" type="time" id="remind" value="${esc(S.meta.remindAt || "21:50")}" aria-label="提醒时间"></span></label></section>
   <section class="card stack" style="margin-top:.75rem"><h2 class="serif">数据在这台手机里</h2><p class="hint">${standalone() ? "你是从主屏幕图标打开的。这里的记录和 Safari 里不是同一份。" : "还没添加到主屏幕。Safari 里写的，和以后桌面图标里的是分开的。"} 请偶尔导出一份，以防换机或清掉网站数据。</p>
   <p class="hint">${esc(last)}</p>
-  <button class="btn" data-act="export">导出备份</button><label class="btn ghost" style="margin-top:.5rem">从备份恢复<input id="imp" type="file" accept="application/json,.json" hidden></label></section>`;
+  <button class="btn" data-act="export">导出备份</button><label class="btn ghost" style="margin-top:.5rem">从备份恢复<input id="imp" type="file" accept="application/json,.json" hidden></label></section>
+  <p class="ver">${APP_VER}</p>`;
 }
 
 function sizeAreas() {

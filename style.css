@@ -59,7 +59,8 @@ textarea { line-height: 1.55; }
   text-align: center;
   padding: 3rem 1.5rem;
   color: var(--ink);
-  font-size: 1.3rem;
+  font-size: 21px;
+  line-height: 28px;
 }
 .stage {
   flex: 1;
@@ -71,12 +72,18 @@ textarea { line-height: 1.55; }
 .head {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.5rem 0.5rem 0.3rem;
+  gap: 4px;
+  padding: 8px 8px 4px;
   flex-shrink: 0;
 }
-.head h1 { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
-.head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
+.head h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 28px;
+  font-weight: 400;
+}
+.head p { margin: 0; color: var(--muted); font-size: 14px; line-height: 20px; }
 .head .mid { flex: 1; text-align: center; min-width: 0; }
 h2, h3 { font-family: var(--serif); font-weight: 400; }
 h2 { font-size: 1.2rem; margin: 0; }
@@ -310,4 +317,14 @@ textarea:focus, textarea:focus-visible, input:focus, input:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   * { scroll-behavior: auto !important; }
+}
+
+.ver {
+  margin: 20px 0 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  opacity: 0.5;
 }
