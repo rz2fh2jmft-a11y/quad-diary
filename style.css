@@ -50,8 +50,12 @@ textarea { line-height: 1.55; }
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
 }
+.boot, .head h1, h2, h3, .kicker, .quad b, .serif, .label, .time, .time-face, .stamp {
+  font-synthesis: none;
+}
 .boot {
   font-family: var(--serif);
+  font-weight: 400;
   text-align: center;
   padding: 3rem 1.5rem;
   color: var(--ink);
@@ -71,10 +75,10 @@ textarea { line-height: 1.55; }
   padding: 0.5rem 0.5rem 0.3rem;
   flex-shrink: 0;
 }
-.head h1 { margin: 0; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.head h1 { margin: 0; font-family: var(--serif); font-size: 1.3rem; font-weight: 400; }
 .head p { margin: 0; color: var(--muted); font-size: 0.88rem; }
 .head .mid { flex: 1; text-align: center; min-width: 0; }
-h2, h3 { font-family: var(--serif); font-weight: 600; }
+h2, h3 { font-family: var(--serif); font-weight: 400; }
 h2 { font-size: 1.2rem; margin: 0; }
 h3 { font-size: 1.05rem; margin: 0.85rem 0 0.2rem; }
 .icon {
@@ -104,7 +108,7 @@ h3 { font-size: 1.05rem; margin: 0.85rem 0 0.2rem; }
   color: var(--seal);
   letter-spacing: 0.18em;
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
 }
 .quad b, .serif { font-family: var(--serif); }
 .clamp {
@@ -142,13 +146,13 @@ h3 { font-size: 1.05rem; margin: 0.85rem 0 0.2rem; }
   padding: 0.8rem 0;
 }
 .split.time-row { grid-template-columns: 7rem 1fr; }
-.label { font-family: var(--serif); font-weight: 600; padding-top: 0.55rem; }
+.label { font-family: var(--serif); font-weight: 700; padding-top: 0.55rem; }
 .seal { color: var(--seal); }
 textarea, .time { width: 100%; border: 0; background: transparent; outline: none; resize: none; }
 .time {
   color: var(--seal);
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.05rem;
   padding-top: 0.45rem;
   min-width: 0;
@@ -169,7 +173,7 @@ input[type="time"].time::-webkit-calendar-picker-indicator {
   display: block;
   color: var(--seal);
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 700;
   font-size: 1.05rem;
   padding-top: 0.45rem;
   pointer-events: none;

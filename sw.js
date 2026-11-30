@@ -1,4 +1,4 @@
-const C = "sizhang-v3";
+const C = "sizhang-v4";
 const F = [
   "./",
   "index.html",
