@@ -71,18 +71,23 @@ let tt;
 function toast(t) { const e = $("#toast"); e.hidden = false; e.textContent = t; clearTimeout(tt); tt = setTimeout(() => e.hidden = true, 2200); }
 
 async function boot() {
-  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  const meta = await loadMeta();
-  const date = todayStr();
-  const dates = await listDates();
-  let day = await getDay(date);
-  if (!day) { day = dates.length ? blank(date) : sample(date); await putDay(day); }
-  S.day = day; S.meta = meta; S.month = date.slice(0, 7);
-  S.marks = [];
-  for (const d of await listDates()) { const x = await getDay(d); if (x && hasContent(x)) S.marks.push(d); }
-  if (day.date === todayStr() && !day.summarySeen && hmNow() >= meta.remindAt) { S.tab = "sheet"; day.summarySeen = true; await putDay(day); }
-  render();
-  arm();
+  try {
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+    const meta = await loadMeta();
+    const date = todayStr();
+    const dates = await listDates();
+    let day = await getDay(date);
+    if (!day) { day = dates.length ? blank(date) : sample(date); await putDay(day); }
+    S.day = day; S.meta = meta; S.month = date.slice(0, 7);
+    S.marks = [];
+    for (const d of await listDates()) { const x = await getDay(d); if (x && hasContent(x)) S.marks.push(d); }
+    if (day.date === todayStr() && !day.summarySeen && hmNow() >= meta.remindAt) { S.tab = "sheet"; day.summarySeen = true; await putDay(day); }
+    render();
+    arm();
+  } catch {
+    const app = document.querySelector("#app");
+    if (app) app.innerHTML = `<header class="head"><div class="mid"><h1>四象日札</h1><p>这台浏览器没能打开本地记录。请换 Safari，关掉无痕模式再试。</p></div></header>`;
+  }
 }
 function arm() {
   clearTimeout(arm.t);

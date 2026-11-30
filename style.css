@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap");
 :root {
   --paper: #f6f1e8;
   --sheet: #fffdf8;
@@ -8,8 +7,8 @@
   --seal: #b8432f;
   --soft: #f4e6e1;
   --on: #fffaf6;
-  --serif: "Noto Serif SC", "Songti SC", serif;
-  --sans: "Noto Sans SC", "PingFang SC", sans-serif;
+  --serif: "Songti SC", "STSong", "Source Han Serif SC", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Heiti SC", "Microsoft YaHei", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.5; }
